@@ -30,6 +30,9 @@ const emailInput = document.querySelector("#email");
 const passwordInput = document.querySelector("#password");
 const signupTab = document.querySelector("#signup-tab");
 const loginTab = document.querySelector("#login-tab");
+const choiceScreen = document.querySelector("#choice-screen");
+const backButton = document.querySelector("#back-button");
+const formHeading = document.querySelector("#form-heading");
 const formTitle = document.querySelector("#form-title");
 const formDescription = document.querySelector("#form-description");
 const submitButton = document.querySelector("#submit-button");
@@ -39,15 +42,15 @@ const signedInPanel = document.querySelector("#signed-in");
 const welcomeMessage = document.querySelector("#welcome-message");
 const signoutButton = document.querySelector("#signout-button");
 
-let mode = "signup";
+let mode = null;
 
 function setMode(nextMode) {
   mode = nextMode;
   const isSignup = mode === "signup";
-  signupTab.classList.toggle("is-active", isSignup);
-  loginTab.classList.toggle("is-active", !isSignup);
-  signupTab.setAttribute("aria-selected", String(isSignup));
-  loginTab.setAttribute("aria-selected", String(!isSignup));
+  choiceScreen.hidden = true;
+  backButton.hidden = false;
+  formHeading.hidden = false;
+  form.hidden = false;
   nameField.hidden = !isSignup;
   nameInput.required = isSignup;
   passwordInput.autocomplete = isSignup ? "new-password" : "current-password";
@@ -58,6 +61,7 @@ function setMode(nextMode) {
   submitLabel.textContent = isSignup ? "Create my account" : "Log in";
   message.textContent = "";
   message.classList.remove("success");
+  (isSignup ? nameInput : emailInput).focus();
 }
 
 function friendlyError(error) {
@@ -76,9 +80,20 @@ function friendlyError(error) {
 
 signupTab.addEventListener("click", () => setMode("signup"));
 loginTab.addEventListener("click", () => setMode("login"));
+backButton.addEventListener("click", () => {
+  mode = null;
+  form.reset();
+  form.hidden = true;
+  formHeading.hidden = true;
+  backButton.hidden = true;
+  choiceScreen.hidden = false;
+  message.textContent = "";
+  message.classList.remove("success");
+});
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (!mode) return;
   message.textContent = "";
   message.classList.remove("success");
   submitButton.disabled = true;
@@ -121,9 +136,11 @@ signoutButton.addEventListener("click", async () => {
 
 onAuthStateChanged(auth, (user) => {
   const isSignedIn = Boolean(user);
-  form.hidden = isSignedIn;
-  document.querySelector(".mode-switch").hidden = isSignedIn;
-  document.querySelector(".form-heading").hidden = isSignedIn;
+  if (!isSignedIn) mode = null;
+  choiceScreen.hidden = isSignedIn || mode !== null;
+  form.hidden = isSignedIn || mode === null;
+  formHeading.hidden = isSignedIn || mode === null;
+  backButton.hidden = isSignedIn || mode === null;
   signedInPanel.hidden = !isSignedIn;
 
   if (user) {

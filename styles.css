@@ -166,31 +166,62 @@ button {
 
 .mode-switch {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  padding: 4px;
-  border-radius: 9px;
-  background: #f5f5f1;
+  gap: 12px;
+  margin-top: 28px;
 }
 
 .mode-button {
-  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 54px;
+  padding: 0 17px;
+  border: 1px solid #e6e7df;
+  border-radius: 8px;
+  color: #2b4034;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+}
+
+.mode-button:hover {
+  transform: translateY(-1px);
+  border-color: #9baa8f;
+  background: #f8faf7;
+}
+
+.mode-button span {
+  font-size: 18px;
+}
+
+.choice-screen h2 {
+  margin: 10px 0 7px;
+  font-family: "Playfair Display", serif;
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.choice-description {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.back-button {
+  margin: 0 0 18px;
+  padding: 0;
   border: 0;
-  border-radius: 7px;
-  color: #777a70;
+  color: var(--green);
   background: transparent;
   font-size: 12px;
   font-weight: 600;
-  transition: color 150ms ease, background 150ms ease, box-shadow 150ms ease;
-}
-
-.mode-button.is-active {
-  color: #2b4034;
-  background: #fff;
-  box-shadow: 0 1px 5px rgb(26 39 29 / 10%);
 }
 
 .form-heading {
-  margin: 43px 0 30px;
+  margin: 0 0 30px;
 }
 
 .form-heading h2,
@@ -313,6 +344,10 @@ button {
 
 .signed-in h2 {
   margin-top: 18px;
+}
+
+.signed-in .eyebrow {
+  margin-top: 20px;
 }
 
 .secondary-button {
