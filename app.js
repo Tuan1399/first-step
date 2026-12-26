@@ -10,10 +10,13 @@ import {
 import { getFirestore, serverTimestamp, setDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyAXlspbwQBOMLjkFMpRh17jIr7DCrx96zE",
+  authDomain: "webmf-5ce5a.firebaseapp.com",
+  projectId: "webmf-5ce5a",
+  storageBucket: "webmf-5ce5a.firebasestorage.app",
+  messagingSenderId: "453609841947",
+  appId: "1:453609841947:web:78875fa308591e3aa41fbe",
+  measurementId: "G-3231F6NT33"
 };
 
 const app = initializeApp(firebaseConfig);
